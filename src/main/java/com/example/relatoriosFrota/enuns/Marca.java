@@ -5,5 +5,6 @@ public enum Marca {
     CHEVROLET,
     TOYOTA,
     VOLKSWAGEN,
-    FIAT
+    FIAT,
+    GENERICO
 }

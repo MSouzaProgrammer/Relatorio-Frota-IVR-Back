@@ -17,16 +17,6 @@ public class FormularioCombustivelController {
 
     private final FormularioCombustivelService formularioCombustivelService;
 
-    @PostMapping
-    public ResponseEntity<FormularioCombustivel> salvar(
-            @RequestBody FormularioCombustivelRequest request
-    ) {
-
-        return ResponseEntity.ok(
-                formularioCombustivelService.salvar(request)
-        );
-    }
-
     @PutMapping("/{id}")
     public ResponseEntity<FormularioCombustivel> atualizar(
             @PathVariable Long id,

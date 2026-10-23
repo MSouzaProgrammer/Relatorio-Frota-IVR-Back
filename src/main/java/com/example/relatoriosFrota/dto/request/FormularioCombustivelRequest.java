@@ -5,14 +5,15 @@ import java.time.LocalDate;
 import com.example.relatoriosFrota.enuns.Despesa;
 
 public record FormularioCombustivelRequest(
+        Long idIxcDespesa,
         Long veiculoId,
         Long motoristaId,
         Despesa despesa,
         LocalDate data,
         Long novoKm,
-        Long valorUnitario,
-        Long valorTotal,
-        Long quantLitro,
+        Double valorUnitario,
+        Double valorTotal,
+        Double quantLitro,
         String observacao
 ) {
 }

@@ -7,5 +7,6 @@ public enum ModelosVeiculos {
     S10,
     HILUX,
     GOL,
-    MOBI
+    MOBI,
+    CARRETAO
 }

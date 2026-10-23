@@ -5,10 +5,11 @@ import java.time.LocalDate;
 import com.example.relatoriosFrota.enuns.Despesa;
 
 public record FormularioLavagemRequest(
+        Long idIxcDespesa,
         Long veiculoId,
         Despesa despesa,
         LocalDate data,
-        Long valorlavagem,
+        Double valorlavagem,
         String observacao
 ) {
 }

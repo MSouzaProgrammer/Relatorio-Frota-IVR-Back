@@ -1,7 +1,6 @@
 package com.example.relatoriosFrota.services;
 
 
-import com.example.relatoriosFrota.dto.JWTUserData;
 import com.example.relatoriosFrota.dto.request.FormularioCombustivelRequest;
 import com.example.relatoriosFrota.entities.FormularioCombustivel;
 import com.example.relatoriosFrota.entities.Motorista;
@@ -10,8 +9,6 @@ import com.example.relatoriosFrota.repository.FormularioCombustivelRepository;
 import com.example.relatoriosFrota.repository.MotoristaRepository;
 import com.example.relatoriosFrota.repository.VeiculoRepository;
 
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -33,43 +30,8 @@ public class FormularioCombustivelService {
         this.motoristaRepository = motoristaRepository;
     }
 
-    public FormularioCombustivel salvar(
-            FormularioCombustivelRequest request
-    ) {
-
-        Veiculo veiculo = veiculoRepository.findById(request.veiculoId())
-                .orElseThrow(() ->
-                        new RuntimeException("Veículo não encontrado")
-                );
-
-        Motorista motorista = motoristaRepository.findById(request.motoristaId())
-                .orElseThrow(() ->
-                        new RuntimeException("Motorista não encontrado")
-                );
-
-        if (!Boolean.TRUE.equals(motorista.getAtivo())) {
-            throw new RuntimeException(
-                    "Não é possível lançar uma despesa para um motorista inativo"
-            );
-        }
-
-        FormularioCombustivel formulario =
-                new FormularioCombustivel();
-
-        preencher(formulario, request, veiculo, motorista);
-
-        Authentication authentication =
-                SecurityContextHolder
-                        .getContext()
-                        .getAuthentication();
-
-        if (authentication != null &&
-                authentication.getPrincipal() instanceof JWTUserData userData) {
-
-            formulario.setUsuario(userData.name());
-        }
-
-        return formularioCombustivelRepository.save(formulario);
+    public FormularioCombustivel salvar( FormularioCombustivel formularioCombustivel ) {
+        return formularioCombustivelRepository.save(formularioCombustivel);
     }
 
     public FormularioCombustivel atualizar(
@@ -145,5 +107,9 @@ public class FormularioCombustivelService {
 
     public void deletar(Long id) {
         formularioCombustivelRepository.deleteById(id);
+    }
+
+    public boolean findIxc(Long IdIxc){
+      return formularioCombustivelRepository.existsByIdIxcDespesa(IdIxc);
     }
 }

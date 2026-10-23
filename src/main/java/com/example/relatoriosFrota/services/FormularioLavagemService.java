@@ -65,4 +65,8 @@ public class FormularioLavagemService {
   public void deletar(Long id) {
     lavagemRepository.deleteById(id);
   }
+
+  public boolean findIxc(Long IdIxc){
+      return lavagemRepository.existsByIdIxcDespesa(IdIxc);
+  }
 }

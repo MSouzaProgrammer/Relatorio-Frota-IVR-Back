@@ -176,4 +176,8 @@ public class FormularioManutencaoService {
     public void deletar(Long id) {
         manutencaoRepository.deleteById(id);
     }
+
+    public FormularioManutencao findIxc(Long IdIxc){
+      return manutencaoRepository.findByIdIxcDespesa(IdIxc);
+  }
 }

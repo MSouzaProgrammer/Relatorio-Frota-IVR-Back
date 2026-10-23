@@ -6,6 +6,7 @@ import com.example.relatoriosFrota.enuns.Despesa;
 import com.example.relatoriosFrota.enuns.ManutencaoTipos;
 
 public record FormularioManutencaoRequest(
+        Long idIxcDespesa,
 
         Long veiculoId,
 
@@ -21,9 +22,9 @@ public record FormularioManutencaoRequest(
 
         Long novoKm,
 
-        Long valorUnitario,
+        Double valorUnitario,
 
-        Long valorTotal,
+        Double valorTotal,
 
         String observacao
 ) {

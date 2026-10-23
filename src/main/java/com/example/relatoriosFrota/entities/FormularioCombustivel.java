@@ -18,6 +18,8 @@ public class FormularioCombustivel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long idIxcDespesa;
+
     @ManyToOne
     private Veiculo veiculo;
 
@@ -30,11 +32,11 @@ public class FormularioCombustivel {
 
     private Long novoKm;
 
-    private Long valorUnitario;
+    private Double valorUnitario;
 
-    private Long valorTotal;
+    private Double valorTotal;
 
-    private Long quantLitro;
+    private Double quantLitro;
 
     private String observacao;
 
@@ -43,29 +45,22 @@ public class FormularioCombustivel {
     public FormularioCombustivel() {
     }
 
-    public FormularioCombustivel(
-            Long id,
-            Veiculo veiculo,
-            Motorista motorista,
-            Despesa despesa,
-            LocalDate data,
-            Long novoKm,
-            Long valorUnitario,
-            Long valorTotal,
-            Long quantLitro,
-            String observacao,
-            String usuario
-    ) {
-        this.id = id;
-        this.veiculo = veiculo;
-        this.motorista = motorista;
-        this.despesa = despesa;
-        this.data = data;
-        this.novoKm = novoKm;
-        this.valorUnitario = valorUnitario;
-        this.valorTotal = valorTotal;
-        this.quantLitro = quantLitro;
-        this.observacao = observacao;
-        this.usuario = usuario;
+    public FormularioCombustivel(Long id, Long idIxcDespesa, Veiculo veiculo, Motorista motorista, Despesa despesa,
+        LocalDate data, Long novoKm, Double valorUnitario, Double valorTotal, Double quantLitro, String observacao,
+        String usuario) {
+      this.id = id;
+      this.idIxcDespesa = idIxcDespesa;
+      this.veiculo = veiculo;
+      this.motorista = motorista;
+      this.despesa = despesa;
+      this.data = data;
+      this.novoKm = novoKm;
+      this.valorUnitario = valorUnitario;
+      this.valorTotal = valorTotal;
+      this.quantLitro = quantLitro;
+      this.observacao = observacao;
+      this.usuario = usuario;
     }
+
+    
 }

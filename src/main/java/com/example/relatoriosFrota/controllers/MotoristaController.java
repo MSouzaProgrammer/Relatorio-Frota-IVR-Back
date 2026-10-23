@@ -2,7 +2,9 @@ package com.example.relatoriosFrota.controllers;
 
 import com.example.relatoriosFrota.entities.Motorista;
 import com.example.relatoriosFrota.services.MotoristaService;
+
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

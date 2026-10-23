@@ -24,6 +24,8 @@ public class FormularioLavagem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long idIxcDespesa;
+
     @ManyToOne
     private Veiculo veiculo;
 
@@ -31,7 +33,7 @@ public class FormularioLavagem {
 
     private LocalDate data;
 
-    private Long valorlavagem;
+    private Double valorlavagem;
 
     private String observacao;
 
@@ -45,7 +47,7 @@ public class FormularioLavagem {
             Veiculo veiculo,
             Despesa despesa,
             LocalDate data,
-            Long valorlavagem,
+            Double valorlavagem,
             String observacao
     ) {
         this.id = id;

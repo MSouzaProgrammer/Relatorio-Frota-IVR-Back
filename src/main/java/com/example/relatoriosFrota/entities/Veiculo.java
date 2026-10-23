@@ -23,6 +23,8 @@ public class Veiculo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long idIxc;
+
     private String placa;
 
     private ModelosVeiculos modelosVeiculos;
@@ -40,23 +42,18 @@ public class Veiculo {
     public Veiculo() {
     }
 
-    public Veiculo(
-            Long id,
-            String placa,
-            ModelosVeiculos modelosVeiculos,
-            Marca marca,
-            Long ano,
-            Long km,
-            Filial filial,
-            Status status
-    ) {
-        this.id = id;
-        this.placa = placa;
-        this.modelosVeiculos = modelosVeiculos;
-        this.marca = marca;
-        this.ano = ano;
-        this.km = km;
-        this.filial = filial;
-        this.status = status;
+    public Veiculo(Long id, Long idIxc, String placa, ModelosVeiculos modelosVeiculos, Marca marca, Long ano, Long km,
+        Filial filial, Status status) {
+      this.id = id;
+      this.idIxc = idIxc;
+      this.placa = placa;
+      this.modelosVeiculos = modelosVeiculos;
+      this.marca = marca;
+      this.ano = ano;
+      this.km = km;
+      this.filial = filial;
+      this.status = status;
     }
+
+    
 }

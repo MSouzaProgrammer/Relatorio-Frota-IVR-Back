@@ -24,6 +24,8 @@ public class FormularioManutencao {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long idIxcDespesa;
+
     private String nomeDaManutencao;
 
     @ManyToOne
@@ -40,9 +42,9 @@ public class FormularioManutencao {
 
     private Long novoKm;
 
-    private Long valorUnitario;
+    private Double valorUnitario;
 
-    private Long valorTotal;
+    private Double valorTotal;
 
     private String observacao;
 
@@ -60,8 +62,8 @@ public class FormularioManutencao {
             LocalDate data,
             ManutencaoTipos manutencaoTipos,
             Long novoKm,
-            Long valorUnitario,
-            Long valorTotal,
+            Double valorUnitario,
+            Double valorTotal,
             String observacao
     ) {
         this.id = id;
