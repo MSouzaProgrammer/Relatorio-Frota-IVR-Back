@@ -1,3 +1,4 @@
+
 package com.example.relatoriosFrota.config;
 
 import java.util.Arrays;
@@ -27,87 +28,84 @@ import jakarta.servlet.DispatcherType;
 @EnableWebSecurity
 public class SecurityConfig {
 
-  private final SecurityFilter securityFilter;
+    private final SecurityFilter securityFilter;
 
-  public SecurityConfig(SecurityFilter securityFilter) {
-    this.securityFilter = securityFilter;
-  }
+    public SecurityConfig(SecurityFilter securityFilter) {
+        this.securityFilter = securityFilter;
+    }
 
-  @Bean
-  public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-    return http
-        .csrf(csrf -> csrf.disable())
+        return http
+                .csrf(csrf -> csrf.disable())
 
-        .cors(Customizer.withDefaults())
+                .cors(Customizer.withDefaults())
 
-        .sessionManagement(session -> session.sessionCreationPolicy(
-            SessionCreationPolicy.STATELESS))
+                .sessionManagement(session -> session.sessionCreationPolicy(
+                        SessionCreationPolicy.STATELESS))
 
-        .authorizeHttpRequests(authorize -> authorize
+                .authorizeHttpRequests(authorize -> authorize
 
-            .dispatcherTypeMatchers(
-                DispatcherType.ERROR)
-            .permitAll()
+                        .dispatcherTypeMatchers(DispatcherType.ERROR)
+                        .permitAll()
 
-            .requestMatchers(
-                HttpMethod.OPTIONS,
-                "/**")
-            .permitAll()
+                        .requestMatchers(HttpMethod.OPTIONS, "/**")
+                        .permitAll()
 
-            .requestMatchers(
-                "/auth/login",
-                "/auth/register")
-            .permitAll()
+                        .requestMatchers(
+                                "/auth/login",
+                                "/auth/register")
+                        .permitAll()
 
-            .anyRequest().permitAll())
+                        .anyRequest().permitAll())
 
-        .addFilterBefore(
-            securityFilter,
-            UsernamePasswordAuthenticationFilter.class)
-        .build();
-  }
+                .addFilterBefore(
+                        securityFilter,
+                        UsernamePasswordAuthenticationFilter.class)
+                .build();
+    }
 
-  @Bean
-  public AuthenticationManager authenticationManager(
-      AuthenticationConfiguration authenticationConfiguration) throws Exception {
+    @Bean
+    public AuthenticationManager authenticationManager(
+            AuthenticationConfiguration authenticationConfiguration) throws Exception {
 
-    return authenticationConfiguration.getAuthenticationManager();
-  }
+        return authenticationConfiguration.getAuthenticationManager();
+    }
 
-  @Bean
-  public PasswordEncoder passwordEncoder() {
-    return new BCryptPasswordEncoder();
-  }
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 
-  @Bean
-  public CorsConfigurationSource corsConfigurationSource() {
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
 
-    CorsConfiguration configuration = new CorsConfiguration();
+        CorsConfiguration configuration = new CorsConfiguration();
 
-    configuration.setAllowedOrigins(
-        Arrays.asList("frota-ivr.msouza.dev.br"));
+        configuration.setAllowedOrigins(
+                Arrays.asList("https://frota-ivr.msouza.dev.br"));
 
-    configuration.setAllowedMethods(
-        Arrays.asList(
-            "GET",
-            "POST",
-            "PUT",
-            "DELETE",
-            "PATCH",
-            "OPTIONS"));
+        configuration.setAllowedMethods(
+                Arrays.asList(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "DELETE",
+                        "PATCH",
+                        "OPTIONS"));
 
-    configuration.setAllowedHeaders(
-        Arrays.asList("*"));
+        configuration.setAllowedHeaders(
+                Arrays.asList("*"));
 
-    configuration.setAllowCredentials(true);
+        configuration.setAllowCredentials(true);
 
-    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 
-    source.registerCorsConfiguration(
-        "/**",
-        configuration);
+        source.registerCorsConfiguration(
+                "/**",
+                configuration);
 
-    return source;
-  }
+        return source;
+    }
 }
