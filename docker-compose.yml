@@ -1,32 +1,46 @@
+
 services:
 
   postgres:
     image: postgres:17
     container_name: frota-postgres
     restart: unless-stopped
+
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
     ports:
       - "5432:5432"
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   api:
     build: .
     container_name: frota-api
     restart: unless-stopped
-    
+
     environment:
       JWT_SECRET: ${JWT_SECRET}
-      CAMINHO_BANCO: ${CAMINHO_BANCO}
-      USERNAME_PG: ${USERNAME_PG}
-      PASSWORD_PG: ${PASSWORD_PG}
+
+      CAMINHO_BANCO: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      USERNAME_PG: ${POSTGRES_USER}
+      PASSWORD_PG: ${POSTGRES_PASSWORD}
+
     ports:
-      - "8080"
+      - "8080:8080"
+
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
 
   nginx:
     image: nginx:alpine
