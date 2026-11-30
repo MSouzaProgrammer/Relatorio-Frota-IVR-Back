@@ -86,11 +86,7 @@ public class SecurityConfig {
     CorsConfiguration configuration = new CorsConfiguration();
 
     configuration.setAllowedOrigins(
-        Arrays.asList(
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-            "http://192.168.30.16:5173",
-            "https://frotaivr.msouza.dev.br"));
+        Arrays.asList("frota-ivr.msouza.dev.br"));
 
     configuration.setAllowedMethods(
         Arrays.asList(
