@@ -1,6 +1,5 @@
 
 services:
-
   api:
     build: .
     restart: unless-stopped
@@ -11,6 +10,10 @@ services:
       CAMINHO_BANCO: ${CAMINHO_BANCO}
       USERNAME_PG: ${USERNAME_PG}
       PASSWORD_PG: ${PASSWORD_PG}
+
+      IXC_URL: ${IXC_URL}
+      IXC_USUARIO: ${IXC_USUARIO}
+      IXC_TOKEN: ${IXC_TOKEN}
 
     expose:
       - "8080"
